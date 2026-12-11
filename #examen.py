@@ -57,6 +57,14 @@ def validar_unidades_disponibles(unidades_disponibles):
         return True
     else:
         return False
+def buscar_codigo(diccionario, codigo):
+    for clave in diccionario:
+        clave == codigo
+        return True
+    return False
+
+def unidades_area(equipos, mantenimiento, area):
+    total=0
     
 def mostrar_menu():
     print("==== MENU PRINCIPAL ====")
@@ -77,16 +85,17 @@ def leer_opcion():
                 print("ingrege un numero del 1 al 6. ")
         except ValueError:
             print(" ingrese un numero entero. ")
+    
 
 def menu():
     opcion =0
-    mostrar_menu()
-    opcion = leer_opcion()
     while opcion:
+        mostrar_menu()
+        opcion = leer_opcion()
         try:
-            opcion = int(input("seleccione una opcion. "))
+            opcion= int(input("ingrese una opcion. "))
             if opcion == 1:
-                print()
+                print("1")
         except ValueError:
             print(" ingrese un numero entero. ")
 
