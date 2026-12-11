@@ -62,10 +62,35 @@ def buscar_codigo(diccionario, codigo):
         clave == codigo
         return True
     return False
-
-def unidades_area(equipos, mantenimiento, area):
+def unidades_area(equipos, mantenimiento, area,):
     total=0
+    for codigo in equipos:
+        if equipos [codigo][1].lower() == area.lower():
+            total+= mantenimiento[codigo][1]
+
     
+def buscar_precio(equipos, mantenimiento, p_min, p_max):
+    r=[]
+    for codigo in mantenimiento:
+        p_min =int(input("ingrese el rango de precio minimo. "))
+        p_max= int(input("ingrese el rango de precio max. "))
+        if p_min <=mantenimiento[codigo][0]<= p_max and mantenimiento [codigo][1]>0:
+            r.append(mantenimiento[codigo][0]+"--"+codigo)
+            r.sort()
+    if len (r)== 0:
+        print("no encontrado")
+    for r in r:
+        print(r)
+
+def actualizar_precio(equipo):
+    codigo = str(input("ingrese el codigo del equipo "))
+    buscar_codigo(equipo)
+
+def agregar_equipo(equipo):
+    buscar_codigo(equipo)
+
+
+
 def mostrar_menu():
     print("==== MENU PRINCIPAL ====")
     print("1. Unidades por area")
@@ -89,14 +114,24 @@ def leer_opcion():
 
 def menu():
     opcion =0
-    while opcion:
+    while opcion !=6 :
         mostrar_menu()
         opcion = leer_opcion()
         try:
             opcion= int(input("ingrese una opcion. "))
             if opcion == 1:
                 print("1")
+            elif opcion ==2:
+                buscar_precio()
+            elif opcion ==3:
+                actualizar_precio()
+            elif opcion ==4:
+                agregar_equipo()
+            elif opcion ==5:
+                eliminar_equipo()
+            
         except ValueError:
             print(" ingrese un numero entero. ")
+    print (" Programa finalizado. ")
 
 menu()
